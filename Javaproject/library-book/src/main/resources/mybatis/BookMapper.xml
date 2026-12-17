@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.library.mapper.BookMapper">
+
+    <select id="listBook" resultType="com.library.entity.Book">
+        SELECT
+        b.*,
+        (b.stock - IFNULL(br.borrowing_count, 0)) AS remainStock
+        FROM book b
+        LEFT JOIN (
+        SELECT book_id, COUNT(*) AS borrowing_count
+        FROM borrow_record
+        WHERE br_status = 1
+        GROUP BY book_id
+        ) br ON b.isbn = br.book_id
+        <where>
+            <if test="bookName != null and bookName != ''">
+                AND b.book_name LIKE CONCAT('%', #{bookName}, '%')
+            </if>
+            <if test="author != null and author != ''">
+                AND b.author LIKE CONCAT('%', #{author}, '%')
+            </if>
+            <if test="publisher != null and publisher != ''">
+                AND b.publisher LIKE CONCAT('%', #{publisher}, '%')
+            </if>
+            <if test="bookType != null and bookType != ''">
+                AND b.book_type = #{bookType}
+            </if>
+            <if test="isbn != null and isbn != ''">
+                AND isbn LIKE CONCAT('%', #{isbn}, '%')
+            </if>
+        </where>
+        ORDER BY b.id ASC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countBook" resultType="int">
+        SELECT COUNT(*) FROM book
+        <where>
+            <if test="bookName != null and bookName != ''">
+                AND book_name LIKE CONCAT('%', #{bookName}, '%')
+            </if>
+            <if test="author != null and author != ''">
+                AND author LIKE CONCAT('%', #{author}, '%')
+            </if>
+            <if test="publisher != null and publisher != ''">
+                AND publisher LIKE CONCAT('%', #{publisher}, '%')
+            </if>
+            <if test="bookType != null and bookType != ''">
+                AND book_type = #{bookType}
+            </if>
+            <if test="isbn != null and isbn != ''">
+                AND isbn LIKE CONCAT('%', #{isbn}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="selectById" resultType="com.library.entity.Book">
+        SELECT
+            b.*,
+            (b.stock - IFNULL(br.borrowing_count, 0)) AS remainStock
+        FROM book b
+                 LEFT JOIN (
+            SELECT book_id, COUNT(*) AS borrowing_count
+            FROM borrow_record
+            WHERE br_status = 1
+            GROUP BY book_id
+        ) br ON b.isbn = br.book_id
+        WHERE b.id = #{id}
+    </select>
+
+    <insert id="addBook">
+        INSERT INTO book(isbn, book_name, author, publisher, book_type, stock, b_status)
+        VALUES(#{isbn}, #{bookName}, #{author}, #{publisher}, #{bookType}, #{stock}, 1)
+    </insert>
+
+    <update id="updateBook">
+        UPDATE book
+        SET
+            isbn = #{isbn},
+            book_name = #{bookName},
+            author = #{author},
+            publisher = #{publisher},
+            book_type = #{bookType},
+            stock = #{stock},
+            b_status = #{bStatus}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteBook">
+        DELETE FROM book WHERE id = #{id}
+    </delete>
+
+    <select id="getBookByIsbn" resultType="com.library.entity.Book">
+        SELECT * FROM book WHERE isbn = #{isbn}
+    </select>
+    <select id="countBorrowByBookId" resultType="int">
+        SELECT COUNT(*)
+        FROM borrow_record
+        WHERE book_id = (SELECT isbn FROM book WHERE id = #{bookId})
+    </select>
+</mapper>

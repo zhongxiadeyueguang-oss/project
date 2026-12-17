@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.UserDao">
+
+    <select id="selectAll" resultType="User">
+        select * from student
+    </select>
+
+    <select id="selectById" resultType="User">
+        select * from student where id=#{id}
+    </select>
+
+    <select id="selectLikeName" resultType="User">
+        select * from student where name like concat('%',#{name},'%')
+    </select>
+
+    <select id="selectCondition" resultType="User">
+        select * from student
+        <where>
+            <if test="name!=null and name!=''">
+                and name like concat('%',#{name},'%')
+            </if>
+            <if test="address!=null and address!=''">
+                and address like concat('%',#{address},'%')
+            </if>
+        </where>
+    </select>
+
+    <insert id="insert" parameterType="User">
+        insert into student(name,age,address) values(#{name},#{age},#{address})
+    </insert>
+
+    <delete id="deleteById">
+        delete from student where id=#{id}
+    </delete>
+
+    <update id="update" parameterType="User">
+        update student set name=#{name},age=#{age},address=#{address} where id=#{id}
+    </update>
+
+</mapper>

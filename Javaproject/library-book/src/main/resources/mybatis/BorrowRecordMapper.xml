@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.library.mapper.BorrowRecordMapper">
+    <resultMap id="BorrowRecordResultMap" type="com.library.entity.BorrowRecord">
+        <id column="id" property="id"/>
+        <result column="reader_id" property="readerId"/>
+        <result column="book_id" property="bookId"/>
+        <result column="borrow_time" property="borrowTime"/>
+        <result column="return_time" property="returnTime"/>
+        <result column="actual_return_time" property="actualReturnTime"/>
+        <result column="br_status" property="brStatus"/>
+        <result column="book_name" property="bookName"/>
+        <!-- 映射实时计算逾期费 -->
+        <result column="real_overdue_fee" property="overdueFee"/>
+    </resultMap>
+
+    <!-- 借阅记录列表 【修改：去掉 br.*，手动指定字段】 -->
+    <select id="listBorrow" resultMap="BorrowRecordResultMap">
+        SELECT br.id,br.reader_id,br.book_id,br.book_name,br.borrow_time,br.return_time,br.actual_return_time,br.br_status,
+               CASE WHEN br.br_status = 1 AND br.return_time &lt; CURDATE()
+                        THEN DATEDIFF(CURDATE(), br.return_time) * 0.2
+                    ELSE 0.00 END AS real_overdue_fee
+        FROM borrow_record br
+        ORDER BY br.id ASC
+            LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 总借阅记录数 -->
+    <select id="countBorrow" resultType="int">
+        SELECT COUNT(*) FROM borrow_record
+    </select>
+
+    <!-- 借阅中数量（br_status=1） -->
+    <select id="countBorrowing" resultType="int">
+        SELECT COUNT(*) FROM borrow_record
+        WHERE br_status = 1
+    </select>
+
+    <!-- 到期待还（逾期未还） -->
+    <select id="countOverdue" resultType="int">
+        SELECT COUNT(*) FROM borrow_record
+        WHERE br_status = 1
+          AND return_time &lt;= NOW()
+    </select>
+
+    <!-- 还书 → 自动计算逾期费存入数据库 -->
+    <update id="returnBook">
+        UPDATE borrow_record
+        SET br_status = 0,
+            actual_return_time = NOW(),
+            overdue_fee = GREATEST(0, DATEDIFF(CURDATE(), return_time) * 0.2)
+        WHERE id = #{id}
+    </update>
+
+    <!-- 新增借阅 -->
+    <insert id="addBorrow">
+        INSERT INTO borrow_record(reader_id, book_id, book_name, borrow_time, return_time, br_status, overdue_fee)
+        VALUES(#{readerId}, #{bookId}, #{bookName}, NOW(), DATE_ADD(NOW(), INTERVAL 1 MONTH), 1, 0.00)
+    </insert>
+
+    <!-- 根据ID查询 【修改：去掉 br.*，手动指定字段】 -->
+    <select id="getBorrowById" resultMap="BorrowRecordResultMap">
+        SELECT br.id,br.reader_id,br.book_id,br.book_name,br.borrow_time,br.return_time,br.actual_return_time,br.br_status,
+               CASE WHEN br.br_status = 1 AND br.return_time &lt; CURDATE()
+                        THEN DATEDIFF(CURDATE(), br.return_time) * 0.2
+                    ELSE 0.00 END AS real_overdue_fee
+        FROM borrow_record br WHERE id = #{id}
+    </select>
+
+    <!-- 根据读者ID+图书ID查询 -->
+    <select id="getBorrowByReaderAndBook" resultType="com.library.entity.BorrowRecord">
+        SELECT * FROM borrow_record
+        WHERE reader_id = #{readerId}
+          AND book_id = #{bookId}
+          AND br_status = 1
+    </select>
+
+    <!-- 删除 -->
+    <delete id="deleteBorrow">
+        DELETE FROM borrow_record WHERE id = #{id}
+    </delete>
+
+    <!-- 根据ID还书 -->
+    <update id="returnBookById">
+        UPDATE borrow_record
+        SET br_status = 0,
+            actual_return_time = NOW(),
+            overdue_fee = GREATEST(0, DATEDIFF(CURDATE(), return_time) * 0.2)
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据读者ID查询所有借阅 【修改：去掉 br.*，手动指定字段】 -->
+    <select id="selectByReaderId" resultMap="BorrowRecordResultMap">
+        SELECT br.id,br.reader_id,br.book_id,br.book_name,br.borrow_time,br.return_time,br.actual_return_time,br.br_status,
+               CASE WHEN br.br_status = 1 AND br.return_time &lt; CURDATE()
+                        THEN DATEDIFF(CURDATE(), br.return_time) * 0.2
+                    ELSE 0.00 END AS real_overdue_fee
+        FROM borrow_record br WHERE reader_id = #{readerId} ORDER BY br.br_status DESC, br.id ASC
+    </select>
+
+    <!-- 读者-在借数量 -->
+    <select id="countBorrowingByReader" resultType="int">
+        SELECT COUNT(*) FROM borrow_record WHERE reader_id = #{readerId} AND br_status = 1
+    </select>
+
+    <!-- 读者-逾期数量 【修改：参数名统一为 now】 -->
+    <select id="countOverdueByReader" resultType="int">
+        SELECT COUNT(*) FROM borrow_record
+        WHERE reader_id = #{readerId}
+          AND br_status = 1
+          AND return_time &lt;= #{now}
+    </select>
+
+    <!-- 分页查询读者借阅记录 【修改：去掉 br.*，手动指定字段】 -->
+    <select id="listByReaderId" resultMap="BorrowRecordResultMap">
+        SELECT br.id,br.reader_id,br.book_id,br.book_name,br.borrow_time,br.return_time,br.actual_return_time,br.br_status,
+               CASE WHEN br.br_status = 1 AND br.return_time &lt; CURDATE()
+                        THEN DATEDIFF(CURDATE(), br.return_time) * 0.2
+                    ELSE 0.00 END AS real_overdue_fee
+        FROM borrow_record br
+        WHERE reader_id = #{readerId}
+        ORDER BY br.br_status DESC, br.id ASC
+            LIMIT #{offset},#{limit}
+    </select>
+
+    <!-- 统计当前读者借阅总条数 -->
+    <select id="countByReaderId" resultType="int">
+        SELECT COUNT(*) FROM borrow_record WHERE reader_id = #{readerId}
+    </select>
+</mapper>

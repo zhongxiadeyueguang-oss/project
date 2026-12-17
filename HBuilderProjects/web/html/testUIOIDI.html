@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>列表</title>
+	</head>
+	<style>
+		/* *{
+			padding: 0;
+			margin: 0;
+		} */
+		ul{
+			list-style-type: square;
+		}
+		ol{
+			list-style-type: upper-alpha;
+		}
+		ul li{
+			border: 1px solid red;
+			list-style-type: none;
+			display: inline-block;
+			padding-left: 30px;
+			background-size: 20px;
+			background-repeat: no-repeat;
+			background-position: 3px center;
+			background-image: url(../img/1120.jpg);
+		}
+		ol li{
+			border: 1px solid red;
+			list-style-position: inside;
+		}
+	</style>
+	<body>
+		<h3>无序列表：导航栏菜单</h3>
+		<ul>
+			<li>首页</li>
+			<li>课程介绍</li>
+			<li>师资力量</li>
+			<li>关于我们</li>
+		</ul>
+		<h3>有序列表：歌曲排行榜</h3>
+		<ol>
+			<li>《七里香》 -周杰伦</li>
+			<li>《年少有为》 -李荣浩</li>
+			<li>《光年之外》 -邓紫棋</li>
+		</ol>
+		<h3>定义列表：图片、文字的解释</h3>
+		<dl>
+			 <dt><img src="../img/20200302111813_fwsco.jpg" width="200px"/></dt>
+			<dd>你是俺仔</dd>
+			<dt>CSS</dt>
+			<dd>层叠样式表，用于控制网页的样式</dd>
+		</dl>
+	</body>
+</html>

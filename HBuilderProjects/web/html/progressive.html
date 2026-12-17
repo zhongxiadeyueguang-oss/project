@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS渐变简单案例</title>
+    <style>
+        body {
+            font-family: "宋体";
+            padding: 20px;
+        }
+        
+        .box {
+            width: 300px;
+            height: 150px;
+            margin: 25px;
+            display: inline-block;
+            border: 2px solid #333;
+            text-align: center;
+            line-height: 150px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        /* 线性渐变 */
+        .linear {
+            background-image: linear-gradient(to right, #3498db, #8e44ad);
+        }
+        
+        /* 径向渐变 */
+        .radial {
+            background-image: radial-gradient(circle, #e74c3c, #f39c12);
+        }
+        
+        /* 重复线性渐变 */
+        .repeating-linear {
+            background-image: repeating-linear-gradient(
+                45deg,
+                #2ecc71,
+                #2ecc71 10px,
+                #ecf0f1 10px,
+                #ecf0f1 20px
+            );
+        }
+        
+        /* 重复径向渐变 0-10 10-20*/
+        .repeating-radial {
+            background-image: repeating-radial-gradient(
+                circle,
+                #9b59b6,        
+                #9b59b6 10px,
+                #ecf0f1 10px,
+                #ecf0f1 20px
+            );
+        }
+    </style>
+</head>
+<body>
+    <h2>CSS渐变效果演示</h2>
+    
+    <div class="box linear">线性渐变</div>
+    <div class="box radial">径向渐变</div>
+    <div class="box repeating-linear">重复线性渐变</div>
+    <div class="box repeating-radial">重复径向渐变</div>
+</body>
+</html>

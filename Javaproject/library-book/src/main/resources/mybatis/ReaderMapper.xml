@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 修正：命名空间 = 接口全类名 -->
+<mapper namespace="com.library.mapper.ReaderMapper">
+
+    <resultMap id="ReaderMap" type="com.library.entity.Reader">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="real_name" property="realName"/>
+        <result column="phone" property="phone"/>
+        <result column="reg_time" property="regTime"/>
+        <result column="status" property="status"/>
+    </resultMap>
+
+    <select id="countTotal" resultType="int">
+        SELECT COUNT(*) FROM reader
+    </select>
+
+    <select id="listReader" resultMap="ReaderMap">
+        SELECT * FROM reader
+        <where>
+            <if test="id != null and id != ''">
+                AND id = #{id}
+            </if>
+            <if test="realName != null and realName != ''">
+                AND real_name LIKE CONCAT('%', #{realName}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countReader" resultType="int">
+        SELECT COUNT(*) FROM reader
+        <where>
+            <if test="id != null and id != ''">
+                AND id = #{id}
+            </if>
+            <if test="realName != null and realName != ''">
+                AND real_name LIKE CONCAT('%', #{realName}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <delete id="deleteReaderById">
+        DELETE FROM reader WHERE id = #{id};
+    </delete>
+
+    <select id="selectById" resultMap="ReaderMap">
+        SELECT * FROM reader WHERE id = #{id}
+    </select>
+
+    <insert id="addReader" parameterType="com.library.entity.Reader">
+        INSERT INTO reader(id, username, password, real_name, phone, status)
+        VALUES(#{id}, #{username}, #{password}, #{realName}, #{phone}, #{status})
+    </insert>
+
+    <update id="updateReader" parameterType="com.library.entity.Reader">
+        update reader
+        set
+            username = #{username},
+            password = #{password},
+            real_name = #{realName},
+            phone = #{phone},
+            status = #{status}
+        where id = #{id}
+    </update>
+
+    <!-- 读者登录 -->
+    <select id="login" resultMap="ReaderMap">
+        SELECT * FROM reader
+        WHERE id = #{readerId}
+          AND password = #{password}
+          AND status = 1
+    </select>
+
+    <!-- 修改读者密码 -->
+    <update id="updatePwd">
+        UPDATE reader SET password = #{newPwd} WHERE id = #{id}
+    </update>
+    <!-- 根据登录账号查询读者 -->
+    <select id="selectByUsername" resultMap="ReaderMap">
+        SELECT * FROM reader WHERE username = #{username}
+    </select>
+    <!-- 统计读者未归还借阅数量 -->
+    <select id="countBorrowByReaderId" resultType="int">
+        SELECT COUNT(*) FROM borrow_record
+        WHERE reader_id = #{readerId} AND br_status = 1
+    </select>
+    <!-- 根据身份证号查询 -->
+    <select id="selectByIdCard" resultMap="ReaderMap">
+        SELECT * FROM reader WHERE id = #{id}
+    </select>
+</mapper>

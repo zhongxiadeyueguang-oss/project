@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<style type="text/css">
+			body{
+				line-height: 30px;
+			}
+			.text{
+				width: 200px;
+				position: absolute;
+				left: 120px;
+			}
+			.select{
+				position: absolute;
+				left: 120px;
+			}
+			.no{
+				position: absolute;
+				left: 120px;
+			}
+			.yes{
+				position: absolute;
+				left:160px
+			}
+			.one,.two{
+				width: 90px;
+				clear: none;
+			}
+			select{
+				width: 207px;
+				position: absolute;
+				left: 120px;
+				margin-top: 5px;
+			}
+			input{
+				margin-top: 5px;
+			}
+			.submit{
+				width: 137px;
+				height: 30px;
+				position: absolute;
+				left: 120px;
+				background-color: red;
+				color: white;
+				border: 0;
+			}
+		</style>
+	</head> 
+	<body>
+		<form>
+			<span class="required" style="color: red;">*</span><label for="author">真实姓名：</label><input type="text" class="text" id="author" name="author" required="required" placeholder="请输入真实姓名，只能填写中文！"/><br />
+			<span class="required" style="color: red;">*</span><label for="authortype">证件类型：</label>
+			<select/>
+				<option>身份证</option>
+			</select><br />
+			<span class="required" style="color: red;">*</span><label for="authornumber">证件号：</label><input type="text" class="text" id="author" name="authornumber" required="required" placeholder="请输入证件号"/><br />
+			<span class="required" style="color: red;">*</span><label>政治面貌：</label>
+			<select>
+				<option selected disabled>请选择</option>
+				<option>群众</option>
+				<option>党员</option>
+			</select><br />
+			<span class="required" style="color: red;">*</span><label>省直单位：</label>
+			<span  class="no"><input type="radio" name="select"/>否</span><span class="yes"><input type="radio" name="select"/>是</span><br />
+			<span class="required" style="color: red;">*</span><label>居住地区：</label>
+			<select class="one">
+				<option selected disabled>请选择</option>
+				<option>江西省</option>
+			</select>
+			<select class="two">
+				<option selected disabled>请选择</option>
+				<option>南昌市</option>
+			</select><br />
+			<span class="required" style="color: red;">*</span><label>地址：</label><input type="text" class="text" placeholder="请输入街道地址"/><br />
+			<span class="required" style="color: red;">*</span><label>性别：</label>
+			<span  class="no"><input type="radio" name="sex"/>男</span><span class="yes"><input type="radio" name="sex"/>女</span><br />
+			<span class="required" style="color: red;">*</span><label>民族：</label>
+			<select>
+				<option selected disabled>请选择</option>
+				<option>汉族</option>
+			</select><br />
+			<span class="required" style="color: red;">*</span><label>擅长领域</label>
+			<span class="select"><input type="checkbox"/>文化志愿者<input type="checkbox"/>教育志愿者<input type="checkbox"/>文明传播志愿者<input type="checkbox"/>助残志愿者</span><br/>
+			<span class="select"><input type="checkbox"/>医疗志愿者<input type="checkbox"/>应急志愿者<input type="checkbox"/>交通志愿者<input type="checkbox"/>消防志愿者</span><br />
+			<span class="select"><input type="checkbox"/>科普志愿者<input type="checkbox"/>治安志愿者<input type="checkbox"/>综合志愿者<input type="checkbox"/>体育志愿者</span><br />
+			<span class="select"><input type="checkbox"/>美术志愿者<input type="checkbox"/>IT志愿者<input type="checkbox"/>红十字志愿者<input type="checkbox"/>法律援助志愿者</span><br />
+			<span class="select"><input type="checkbox"/>文明旅游志愿者<input type="checkbox"/>摄影志愿者<input type="checkbox"/>财务志愿者<input type="checkbox"/>翻译志愿者</span><br />
+			<span class="required" style="color: red;">*</span><label>服务领域</label>
+			<span class="select"><input type="checkbox"/>扶贫济困<input type="checkbox"/>助老助残<input type="checkbox"/>大型赛会<input type="checkbox"/>抢险救灾<input type="checkbox"/>社区服务</span><br/>
+			<span class="select"><input type="checkbox"/>社会管理<input type="checkbox"/>教育培训<input type="checkbox"/>西部开发<input type="checkbox"/>省外服务<input type="checkbox"/>海外服务</span><br/>
+			<span class="select"><input type="checkbox"/>环境保护<input type="checkbox"/>医疗健康<input type="checkbox"/>法律咨询<input type="checkbox"/>文明实践<input type="checkbox"/>综合/其他</span><br/>
+			<label>从业情况</label>
+			<select>
+				<option selected disabled>请选择</option>
+				<option>已就业</option>
+			</select><br />
+			<label>教育程度</label>
+			<select>
+				<option selected disabled>请选择</option>
+				<option>小学</option>
+				<option>初中</option>
+				<option>高中</option>
+				<option>大学</option>
+				<option>研究生</option>
+				<option>博士</option>
+			</select><br />
+			<label>所在单位/学校：</label><input type="text" class="text" placeholder="请输入您所在单位/学校的名称"><br />
+			<input type="submit" value="下一步" class="submit"/>
+		</form>
+	</body>
+</html>

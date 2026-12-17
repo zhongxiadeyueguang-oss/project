@@ -1,0 +1,6 @@
+spring:
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:seed-roles.sql,classpath:seed-ddl.sql,classpath:seed-rbac.sql
+      encoding: UTF-8

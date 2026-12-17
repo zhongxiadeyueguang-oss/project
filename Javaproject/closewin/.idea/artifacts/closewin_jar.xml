@@ -1,0 +1,10 @@
+<component name="ArtifactManager">
+  <artifact name="closewin:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/closewin_jar</output-path>
+    <root id="root">
+      <element id="archive" name="closewin.jar">
+        <element id="module-output" name="closewin" />
+      </element>
+    </root>
+  </artifact>
+</component>

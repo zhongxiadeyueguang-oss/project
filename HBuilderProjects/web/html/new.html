@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title></title>
+		<style type="text/css">
+		div{
+			width: 400px;
+			height: 100px;
+			background-color: orange;
+			font-weight: bold;
+			color: #fff;
+		}
+		div:hover{
+			width: 700px;
+			height: 400px;
+			/* 指定动画过渡的CSS属性 */
+			-webkit-transition-property: all; 
+			-moz-transition-property: all;
+			/* 指定动画过渡的时间 */
+			-webkit-transition-duration: 2s;
+			-moz-transition-duration: 2s;	
+		}
+		</style>
+	</head>
+	<body>
+		<div>
+			使用transition-property属性改变元素宽度
+		</div>
+	</body>
+</html>

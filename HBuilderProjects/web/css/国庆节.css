@@ -1,0 +1,33 @@
+body{
+	background-image: url("../img/1120.jpg");
+	background-size: cover;
+}
+#title{
+	font-size: 1.875rem;
+	font-weight: 700;
+	text-align: center;
+	color: hotpink
+}
+p{
+	text-indent: 2.25rem;
+	font-family: "黑体";
+}
+#red{
+	color: red;
+}
+#underline{
+	text-decoration: underline;
+	font-weight: 900;
+}
+h2{
+	text-align: left;
+}
+#center{
+	text-align: center;
+}
+#right{
+	text-align: right;
+}
+hr{
+	width: 50%;
+}

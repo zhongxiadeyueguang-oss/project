@@ -1,0 +1,25 @@
+body{
+	background-image: url(../img/8960f64a947c254.jpg);
+	background-size: cover;
+}
+h3{
+	color: red;
+	text-align: center;
+}
+.hr1{
+	width: 30%;
+	border: 0.125rem solid blue;
+}
+.hr2{
+	width: 30%;
+	border: 0.125rem solid pink;
+	margin-left: 0;
+}
+.hr3{
+	width: 30%;
+	border: 0.125rem solid deeppink;
+	margin-right: 0;
+}
+p{
+	text-indent: 2rem;
+}

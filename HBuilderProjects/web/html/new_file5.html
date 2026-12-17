@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>动画示例</title>
+    <style>
+        /* 定义动画 */
+        @keyframes colorChange {
+            0% {
+                background: red;
+                transform: rotate(0deg) scale(1);
+            }
+            25% {
+                background: yellow;
+                transform: rotate(90deg) scale(1.2);
+            }
+            50% {
+                background: green;
+                transform: rotate(180deg) scale(1.5);
+            }
+            75% {
+                background: blue;
+                transform: rotate(270deg) scale(1.2);
+            }
+            100% {
+                background: red;
+                transform: rotate(360deg) scale(1);
+            }
+        }
+        .box {
+            width: 100px;height: 100px;
+            margin: 50px auto;border-radius: 10px;
+            /* 应用动画 */
+            animation-name: colorChange;
+            animation-duration: 4s;
+            animation-timing-function: ease-in-out;
+            animation-delay: 0.5s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+        /* 简写写法（效果相同） */
+        .box-simple {
+            width: 100px;
+            height: 100px;
+            margin: 50px auto;
+            border-radius: 10px;
+            animation: colorChange 4s ease-in-out 0.5s infinite normal;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">动画效果</div>
+    <div class="box-simple">简写写法</div>
+</body>
+</html>

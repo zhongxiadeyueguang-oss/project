@@ -1,0 +1,181 @@
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-brand: #4338ca;
+  --primary-soft: #eef2ff;
+  --primary-soft-2: #e0e7ff;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --chip: #f1f5f9;
+  --text: #1e293b;
+  --text-sub: #64748b;
+  --muted: #94a3b8;
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --warning: #d97706;
+  --warning-soft: #fef9c3;
+  --danger: #f43f5e;
+  --danger-soft: #fee2e2;
+  --radius-card: 14px;
+  --radius-btn: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.sub {
+  color: var(--text-sub);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--chip);
+  color: var(--text-sub);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--text-sub);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover {
+  color: var(--primary);
+  border-color: var(--primary-soft);
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--primary);
+  --el-button-border-color: var(--primary);
+  --el-button-hover-bg-color: var(--primary-hover);
+  --el-button-hover-border-color: var(--primary-hover);
+}
+
+.el-card {
+  border-radius: var(--radius-card);
+  border-color: var(--border);
+}
+
+.el-table th.el-table__cell {
+  background: #f8fafc !important;
+  color: var(--text-sub);
+  font-weight: 500;
+  text-align: center;
+}
+
+.el-table .el-table__body .el-table__cell {
+  text-align: center;
+}
+
+.el-table .el-table__body .el-table__cell.username-column {
+  text-align: left;
+}
+
+.el-table .el-table__body .cell .job-title,
+.el-table .el-table__body .cell .student,
+.el-table .el-table__body .cell .student-cell {
+  justify-content: center;
+}
+
+.tag-soft {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 20px;
+  background: var(--chip);
+  color: var(--text-sub);
+}
+
+.tag-green {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.tag-yellow {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.tag-red {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.tag-indigo {
+  background: var(--primary-soft);
+  color: var(--primary);
+}

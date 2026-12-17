@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="workstudy-backend" />
+        <module name="spring3" />
+        <module name="rj04" />
+        <module name="library-book" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="kjgl" target="1.5" />
+      <module name="maven_parent" target="21" />
+      <module name="spring_mybatis" target="1.5" />
+      <module name="ssm-student-system" target="1.8" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="library-book" options="-parameters" />
+      <module name="rj04" options="-parameters" />
+      <module name="workstudy-backend" options="-parameters" />
+    </option>
+  </component>
+</project>
